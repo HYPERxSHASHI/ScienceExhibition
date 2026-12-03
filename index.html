@@ -1789,7 +1789,7 @@
                         <div class="screen-title">Arduino IDE - Serial Monitor</div>
                     </div>
                     <div class="screen-content" id="serialMonitor">
-                        <div class="screen-line arduino-ide">>> Smart Agriculture System v2.0</div>
+                        <div class="screen-line arduino-ide">>> Smart Agriculture System v2.0 (2026)</div>
                         <div class="screen-line arduino-ide">>> Initializing system components...</div>
                         <div class="screen-line arduino-ide">>> Waiting for Arduino connection...</div>
                         <div class="screen-line arduino-ide">>> To connect: Click 'Connect Arduino' button</div>
@@ -1924,8 +1924,8 @@
                                 </div>
                                 <div class="contact-text">
                                     <h4>Our Address</h4>
-                                    <p>St.Joseph Academy</p>
-                                    <p>Bihar sharif,</p>
+                                    <p>St. Joseph Academy</p>
+                                    <p>Bihar Sharif,</p>
                                     <p>Nalanda,</p>
                                     <p>Bihar.</p>
                                 </div>
@@ -1950,9 +1950,9 @@
                                 <div class="contact-text">
                                     <h4>Opening Hours</h4>
                                     <ul class="opening-hours">
-                                        <li><span>Mondaye </span><span>9:00 AM - 4:00PM</span></li>
-                                        <li><span>Tuesaday</span> <span>9:00 AM - 4:00 PM</span></li>
-                                        <li><span>Wednesdar </span> <span>9:00 AM - 4:00 PM </span></li>
+                                        <li><span>Monday</span><span>9:00 AM - 4:00 PM</span></li>
+                                        <li><span>Tuesday</span><span>9:00 AM - 4:00 PM</span></li>
+                                        <li><span>Wednesday</span><span>9:00 AM - 4:00 PM</span></li>
                                     </ul>
                                 </div>
                             </div>
@@ -1968,7 +1968,7 @@
                                 </div>
                                 <div class="contact-text">
                                     <h4>Exhibition Dates</h4>
-                                    <p>December-8 ,9,10 -2025 </p>
+                                    <p>December 8, 9, 10 - 2026</p>
                                     <p>9:00 AM - 4:00 PM Daily</p>
                                 </div>
                             </div>
@@ -1979,9 +1979,9 @@
                                 </div>
                                 <div class="contact-text">
                                     <h4>Exhibition Venue</h4>
-                                    <p>st.Joesph academy</p>
-                                    <p>, Bihar sharif,</p>
-                                    <p> Nalanda, Bihar.</p>
+                                    <p>St. Joseph Academy,</p>
+                                    <p>Bihar Sharif,</p>
+                                    <p>Nalanda, Bihar.</p>
                                 </div>
                             </div>
                         </div>
@@ -2062,16 +2062,16 @@
 
                 <div class="footer-section">
                     <h3>Project Team</h3>
-                    <p>Team Leader: Shubham Kumar</p>
-                    <p>Arduino Programmer: Shashi Ranjan Rana </p>
-                    <p>Hardware Specialist: Shashi Ranjan Rana and Ritvik kumar</p>
-                    <p>Documentation: Raj laxmi and Raja Virat  </p>
-                    <p>Project maker: Riya kumari and Himanshu kumar</p>
+                    <p>Team Leader: Rohit Kumar</p>
+                    <p>Arduino Programmer: Riya Kumari</p>
+                    <p>Hardware Specialist: Rohit Raj</p>
+                    <p>Documentation: Nargis Praveen</p>
+                    <p>Project Maker: Chandani Patel</p>
                 </div>
             </div>
 
             <div class="copyright">
-                <p>&copy; 2025 AgriSmart - Smart Agriculture & Irrigation System. All rights reserved. | Science
+                <p>&copy; 2026 AgriSmart - Smart Agriculture & Irrigation System. All rights reserved. | Science
                     Exhibition Project</p>
             </div>
         </div>
@@ -2231,6 +2231,15 @@
             tempBar.style.width = arduinoConnected ? `${((temperature - 10) / 40) * 100}%` : "0%";
             tempAnalogSpan.textContent = tempAnalog;
 
+            // System logic: Determine if irrigation should be active
+            if (arduinoConnected && soilMoisture < 30 && rainAnalog < 500) {
+                irrigationActive = true;
+                buzzerActive = true;
+            } else {
+                irrigationActive = false;
+                buzzerActive = false;
+            }
+
             // Update buzzer status
             if (arduinoConnected) {
                 if (buzzerActive) {
@@ -2274,15 +2283,6 @@
                     lastUpdateSpan.textContent = `${hours}h ${minutes}m ago`;
                 }
             }
-
-            // System logic: Determine if irrigation should be active
-            if (arduinoConnected && soilMoisture < 30 && rainAnalog < 500) {
-                irrigationActive = true;
-                buzzerActive = true;
-            } else {
-                irrigationActive = false;
-                buzzerActive = false;
-            }
         }
 
         // Add message to serial monitor
@@ -2324,11 +2324,11 @@
 
             // Simulate sensor fluctuations
             const soilChange = (Math.random() - 0.5) * 3;
-            soilMoisture = Math.max(0, Math.min(100, soilMoisture + soilChange));
+            soilMoisture = Math.max(0, Math.min(100, Math.round(soilMoisture + soilChange)));
             soilAnalog = Math.floor((soilMoisture / 100) * 1023);
 
             const rainChange = (Math.random() - 0.5) * 40;
-            rainAnalog = Math.max(0, Math.min(1023, rainAnalog + rainChange));
+            rainAnalog = Math.max(0, Math.min(1023, Math.round(rainAnalog + rainChange)));
 
             const tempChange = (Math.random() - 0.5) * 0.4;
             temperature = Math.max(10, Math.min(50, temperature + tempChange));
@@ -2516,8 +2516,6 @@
 
             // Simulate API call
             setTimeout(() => {
-                // In a real application, you would send this data to a server
-                // For demo purposes, we'll just show a success message
                 alert(`Thank you, ${name}! Your message has been sent successfully. We'll respond to ${email} within 24 hours.`);
 
                 // Reset form
